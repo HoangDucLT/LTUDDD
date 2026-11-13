@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'register_page.dart';
 import 'forgot_password_page.dart';
-import 'settings_page.dart';
+import 'main_shell.dart';
 import 'user_database.dart';
 
 class LoginPage extends StatefulWidget {
@@ -70,7 +70,7 @@ class _LoginPageState extends State<LoginPage> {
 
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const SettingsPage()),
+        MaterialPageRoute(builder: (context) => const MainShell()),
       );
     }
   }

@@ -1,0 +1,68 @@
+import 'package:flutter/material.dart';
+import 'cart_page.dart';
+import 'constants/app_constants.dart';
+import 'product_list_page.dart';
+import 'services/app_nav.dart';
+import 'settings_page.dart';
+import 'widgets/cart_badge_icon.dart';
+
+/// Khung chính sau khi đăng nhập: thanh điều hướng dưới với 3 mục
+/// (Sản phẩm · Giỏ hàng · Cài đặt). IndexedStack giữ nguyên trạng thái từng tab.
+class MainShell extends StatefulWidget {
+  const MainShell({super.key});
+
+  @override
+  State<MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends State<MainShell> {
+  @override
+  void initState() {
+    super.initState();
+    AppNav.tabIndex.value = AppNav.tabShop;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<int>(
+      valueListenable: AppNav.tabIndex,
+      builder: (context, index, _) {
+        return Scaffold(
+          body: IndexedStack(
+            index: index,
+            children: const [
+              ProductListPage(),
+              CartPage(),
+              SettingsPage(),
+            ],
+          ),
+          bottomNavigationBar: BottomNavigationBar(
+            currentIndex: index,
+            onTap: (i) => AppNav.tabIndex.value = i,
+            type: BottomNavigationBarType.fixed,
+            backgroundColor: AppColors.surface,
+            selectedItemColor: AppColors.primary,
+            unselectedItemColor: AppColors.textSecondary,
+            items: const [
+              BottomNavigationBarItem(
+                icon: Icon(Icons.storefront_outlined),
+                activeIcon: Icon(Icons.storefront),
+                label: 'Sản phẩm',
+              ),
+              BottomNavigationBarItem(
+                icon: CartBadgeIcon(),
+                activeIcon: CartBadgeIcon(icon: Icons.shopping_cart),
+                label: 'Giỏ hàng',
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.settings_outlined),
+                activeIcon: Icon(Icons.settings),
+                label: 'Cài đặt',
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
