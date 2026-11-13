@@ -20,7 +20,7 @@ class FavoriteButton extends StatelessWidget {
         return RoundIconButton(
           size: size,
           icon: isFavorite ? Icons.favorite : Icons.favorite_border,
-          iconColor: isFavorite ? AppColors.danger : AppColors.textPrimary,
+          iconColor: isFavorite ? AppColors.danger : AppColors.textPrimaryOf(context),
           onTap: () => FavoritesService.instance.toggle(product),
         );
       },

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Màu sắc dùng chung toàn ứng dụng.
+/// Màu sắc dùng chung toàn ứng dụng (hỗ trợ cả chế độ Sáng và Tối).
 class AppColors {
   AppColors._();
 
@@ -14,6 +14,50 @@ class AppColors {
   static const Color success = Colors.green;
   static const Color star = Color(0xFFFFB300);
   static const Color shadow = Color(0x14000000);
+
+  // Bảng màu chế độ tối
+  static const Color darkBackground = Color(0xFF121212);
+  static const Color darkSurface = Color(0xFF1E1E1E);
+  static const Color darkSurfaceVariant = Color(0xFF2A2A2A);
+  static const Color darkTextPrimary = Color(0xFFF1F3F5);
+  static const Color darkTextSecondary = Color(0xFF9E9E9E);
+  static const Color darkBorder = Color(0xFF333333);
+  static const Color darkSoftBlue = Color(0xFF1A2B3C);
+  static const Color darkIconButtonBg = Color(0xCC242424);
+  static const Color darkShadow = Color(0x4D000000);
+
+  static bool isDark(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark;
+
+  static Color backgroundOf(BuildContext context) =>
+      isDark(context) ? darkBackground : background;
+
+  static Color surfaceOf(BuildContext context) =>
+      isDark(context) ? darkSurface : surface;
+
+  static Color surfaceVariantOf(BuildContext context) =>
+      isDark(context) ? darkSurfaceVariant : Colors.grey.shade100;
+
+  static Color textPrimaryOf(BuildContext context) =>
+      isDark(context) ? darkTextPrimary : textPrimary;
+
+  static Color textSecondaryOf(BuildContext context) =>
+      isDark(context) ? darkTextSecondary : textSecondary;
+
+  static Color borderOf(BuildContext context) =>
+      isDark(context) ? darkBorder : Colors.grey.shade300;
+
+  static Color dividerOf(BuildContext context) =>
+      isDark(context) ? darkBorder : Colors.grey.shade200;
+
+  static Color softBlueBgOf(BuildContext context) =>
+      isDark(context) ? darkSoftBlue : const Color(0xFFE3F2FD);
+
+  static Color iconButtonBgOf(BuildContext context) =>
+      isDark(context) ? darkIconButtonBg : const Color(0xE6FFFFFF);
+
+  static Color shadowOf(BuildContext context) =>
+      isDark(context) ? darkShadow : shadow;
 }
 
 /// Kích thước, khoảng cách, cỡ chữ dùng chung (không viết cứng số đo rải rác).

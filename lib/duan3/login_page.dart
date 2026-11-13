@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'constants/app_constants.dart';
 import 'register_page.dart';
 import 'forgot_password_page.dart';
 import 'main_shell.dart';
@@ -77,8 +78,12 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    final textPrimary = AppColors.textPrimaryOf(context);
+    final textSecondary = AppColors.textSecondaryOf(context);
+    final borderColor = AppColors.borderOf(context);
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
+      backgroundColor: AppColors.backgroundOf(context),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -97,22 +102,27 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  const Text(
+                  Text(
                     'Tên Ứng Dụng',
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: textPrimary,
+                    ),
                   ),
                   const SizedBox(height: 6),
-                  const Text(
+                  Text(
                     'Dòng giới thiệu ngắn về ứng dụng của bạn',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey, fontSize: 13),
+                    style: TextStyle(color: textSecondary, fontSize: 13),
                   ),
                   const SizedBox(height: 32),
 
                   TextFormField(
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
+                    style: TextStyle(color: textPrimary),
                     decoration: const InputDecoration(
                       hintText: 'Email',
                       prefixIcon: Icon(Icons.email_outlined),
@@ -132,6 +142,7 @@ class _LoginPageState extends State<LoginPage> {
                   TextFormField(
                     controller: _passwordController,
                     obscureText: _isObscure,
+                    style: TextStyle(color: textPrimary),
                     decoration: InputDecoration(
                       hintText: 'Mật khẩu',
                       prefixIcon: const Icon(Icons.lock_outline),
@@ -199,16 +210,16 @@ class _LoginPageState extends State<LoginPage> {
                   const SizedBox(height: 24),
 
                   Row(
-                    children: const [
-                      Expanded(child: Divider(thickness: 1)),
+                    children: [
+                      Expanded(child: Divider(thickness: 1, color: borderColor)),
                       Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16),
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: Text(
                           'hoặc',
-                          style: TextStyle(color: Colors.grey, fontSize: 14),
+                          style: TextStyle(color: textSecondary, fontSize: 14),
                         ),
                       ),
-                      Expanded(child: Divider(thickness: 1)),
+                      Expanded(child: Divider(thickness: 1, color: borderColor)),
                     ],
                   ),
                   const SizedBox(height: 24),
@@ -217,19 +228,23 @@ class _LoginPageState extends State<LoginPage> {
                     onPressed: () {},
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      side: BorderSide(color: Colors.grey.shade300),
+                      side: BorderSide(color: borderColor),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: const [
-                        Icon(Icons.g_mobiledata, size: 28, color: Colors.red),
-                        SizedBox(width: 8),
+                      children: [
+                        const Icon(Icons.g_mobiledata, size: 28, color: Colors.red),
+                        const SizedBox(width: 8),
                         Text(
                           'Tiếp tục với Google',
-                          style: TextStyle(fontSize: 15, color: Colors.black87, fontWeight: FontWeight.w500),
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: textPrimary,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                       ],
                     ),

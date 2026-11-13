@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'constants/app_constants.dart';
 
 class ForgotPasswordPage extends StatefulWidget {
   const ForgotPasswordPage({super.key});
@@ -37,18 +38,21 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
   @override
   Widget build(BuildContext context) {
+    final textPrimary = AppColors.textPrimaryOf(context);
+    final textSecondary = AppColors.textSecondaryOf(context);
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
+      backgroundColor: AppColors.backgroundOf(context),
       // 1. Thanh tiêu đề có nút quay lại
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           'Quên mật khẩu',
-          style: TextStyle(color: Colors.black87, fontSize: 18, fontWeight: FontWeight.bold),
+          style: TextStyle(color: textPrimary, fontSize: 18, fontWeight: FontWeight.bold),
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.black87),
+          icon: Icon(Icons.arrow_back_ios, color: textPrimary),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -63,11 +67,11 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                 const SizedBox(height: 12),
 
                 // Biểu tượng minh họa
-                const Center(
+                Center(
                   child: CircleAvatar(
                     radius: 40,
-                    backgroundColor: Color(0xFFE3F2FD),
-                    child: Icon(
+                    backgroundColor: AppColors.softBlueBgOf(context),
+                    child: const Icon(
                       Icons.lock_reset_rounded,
                       size: 44,
                       color: Colors.blue,
@@ -77,16 +81,16 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                 const SizedBox(height: 24),
 
                 // 2. Tiêu đề và dòng hướng dẫn
-                const Text(
+                Text(
                   'Đặt lại mật khẩu',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: textPrimary),
                 ),
                 const SizedBox(height: 8),
-                const Text(
+                Text(
                   'Vui lòng nhập địa chỉ Email đã đăng ký. Chúng tôi sẽ gửi liên kết để bạn đặt lại mật khẩu mới.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey, fontSize: 13, height: 1.4),
+                  style: TextStyle(color: textSecondary, fontSize: 13, height: 1.4),
                 ),
                 const SizedBox(height: 32),
 
@@ -94,6 +98,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                 TextFormField(
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
+                  style: TextStyle(color: textPrimary),
                   decoration: const InputDecoration(
                     hintText: 'Nhập địa chỉ Email',
                     prefixIcon: Icon(Icons.email_outlined),
@@ -132,7 +137,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text('Nhớ ra mật khẩu?'),
+                    Text('Nhớ ra mật khẩu?', style: TextStyle(color: textPrimary)),
                     TextButton(
                       onPressed: () => Navigator.pop(context),
                       child: const Text(

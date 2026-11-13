@@ -8,20 +8,20 @@ class RoundIconButton extends StatelessWidget {
     required this.icon,
     required this.onTap,
     this.size = AppSizes.iconButton,
-    this.iconColor = AppColors.textPrimary,
-    this.backgroundColor = const Color(0xE6FFFFFF), // trắng mờ
+    this.iconColor,
+    this.backgroundColor,
   });
 
   final IconData icon;
   final VoidCallback onTap;
   final double size;
-  final Color iconColor;
-  final Color backgroundColor;
+  final Color? iconColor;
+  final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: backgroundColor,
+      color: backgroundColor ?? AppColors.iconButtonBgOf(context),
       shape: const CircleBorder(),
       child: InkWell(
         customBorder: const CircleBorder(),
@@ -29,7 +29,11 @@ class RoundIconButton extends StatelessWidget {
         child: SizedBox(
           width: size,
           height: size,
-          child: Icon(icon, size: size * 0.55, color: iconColor),
+          child: Icon(
+            icon,
+            size: size * 0.55,
+            color: iconColor ?? AppColors.textPrimaryOf(context),
+          ),
         ),
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'constants/app_constants.dart';
 import 'user_database.dart'; // Import bộ nhớ tài khoản
 
 class RegisterPage extends StatefulWidget {
@@ -63,17 +64,19 @@ class _RegisterPageState extends State<RegisterPage> {
 
   @override
   Widget build(BuildContext context) {
+    final textPrimary = AppColors.textPrimaryOf(context);
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
+      backgroundColor: AppColors.backgroundOf(context),
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           'Tạo tài khoản',
-          style: TextStyle(color: Colors.black87, fontSize: 18, fontWeight: FontWeight.bold),
+          style: TextStyle(color: textPrimary, fontSize: 18, fontWeight: FontWeight.bold),
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.black87),
+          icon: Icon(Icons.arrow_back_ios, color: textPrimary),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -90,6 +93,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 // Họ tên
                 TextFormField(
                   controller: _nameController,
+                  style: TextStyle(color: textPrimary),
                   decoration: const InputDecoration(
                     hintText: 'Họ tên',
                     prefixIcon: Icon(Icons.person_outline),
@@ -107,6 +111,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 TextFormField(
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
+                  style: TextStyle(color: textPrimary),
                   decoration: const InputDecoration(
                     hintText: 'Email',
                     prefixIcon: Icon(Icons.email_outlined),
@@ -127,6 +132,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 TextFormField(
                   controller: _passwordController,
                   obscureText: _isObscurePassword,
+                  style: TextStyle(color: textPrimary),
                   decoration: InputDecoration(
                     hintText: 'Mật khẩu',
                     prefixIcon: const Icon(Icons.lock_outline),
@@ -155,6 +161,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 TextFormField(
                   controller: _confirmPasswordController,
                   obscureText: _isObscureConfirm,
+                  style: TextStyle(color: textPrimary),
                   decoration: InputDecoration(
                     hintText: 'Nhập lại mật khẩu',
                     prefixIcon: const Icon(Icons.lock_reset_outlined),
@@ -191,10 +198,10 @@ class _RegisterPageState extends State<RegisterPage> {
                         });
                       },
                     ),
-                    const Expanded(
+                    Expanded(
                       child: Text(
                         'Tôi đồng ý với các Điều khoản & Dịch vụ',
-                        style: TextStyle(fontSize: 13, color: Colors.black87),
+                        style: TextStyle(fontSize: 13, color: textPrimary),
                       ),
                     ),
                   ],
@@ -207,7 +214,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     backgroundColor: Colors.blue,
-                    disabledBackgroundColor: Colors.grey.shade300,
+                    disabledBackgroundColor: AppColors.borderOf(context),
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
@@ -224,7 +231,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text('Đã có tài khoản?'),
+                    Text('Đã có tài khoản?', style: TextStyle(color: textPrimary)),
                     TextButton(
                       onPressed: () {
                         Navigator.pop(context);

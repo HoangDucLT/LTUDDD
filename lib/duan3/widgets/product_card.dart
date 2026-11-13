@@ -27,7 +27,7 @@ class ProductCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias, // bo góc ảnh theo góc của thẻ
       margin: EdgeInsets.zero,
       elevation: 1,
-      color: AppColors.surface,
+      color: AppColors.surfaceOf(context),
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
@@ -133,10 +133,11 @@ class _NameText extends StatelessWidget {
         name,
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: AppSizes.fontBody,
           fontWeight: FontWeight.w600,
           height: _lineHeight,
+          color: AppColors.textPrimaryOf(context),
         ),
       ),
     );
@@ -173,8 +174,8 @@ class _PriceBlock extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   child: Text(
                     formatVnd(product.originalPrice),
-                    style: const TextStyle(
-                      color: AppColors.textSecondary,
+                    style: TextStyle(
+                      color: AppColors.textSecondaryOf(context),
                       fontSize: AppSizes.fontCaption,
                       decoration: TextDecoration.lineThrough,
                     ),

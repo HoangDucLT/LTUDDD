@@ -73,8 +73,8 @@ class _ProductListPageState extends State<ProductListPage> {
   Widget build(BuildContext context) {
     final products = _filteredProducts;
     return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: _buildAppBar(),
+      backgroundColor: AppColors.backgroundOf(context),
+      appBar: _buildAppBar(context),
       body: Column(
         children: [
           _SearchField(
@@ -111,30 +111,31 @@ class _ProductListPageState extends State<ProductListPage> {
     );
   }
 
-  AppBar _buildAppBar() {
+  AppBar _buildAppBar(BuildContext context) {
+    final textPrimary = AppColors.textPrimaryOf(context);
     return AppBar(
-      title: const Text(
+      title: Text(
         'Cửa hàng',
         style: TextStyle(
-          color: AppColors.textPrimary,
+          color: textPrimary,
           fontWeight: FontWeight.bold,
           fontSize: 18,
         ),
       ),
-      backgroundColor: AppColors.surface,
+      backgroundColor: AppColors.surfaceOf(context),
       surfaceTintColor: Colors.transparent,
       elevation: 0.5,
       automaticallyImplyLeading: false,
       actions: [
         IconButton(
           tooltip: 'Tìm kiếm',
-          icon: const Icon(Icons.search, color: AppColors.textPrimary),
+          icon: Icon(Icons.search, color: textPrimary),
           onPressed: () => _searchFocus.requestFocus(),
         ),
         IconButton(
           tooltip: 'Giỏ hàng',
           icon: const CartBadgeIcon(),
-          color: AppColors.textPrimary,
+          color: textPrimary,
           onPressed: () => AppNav.tabIndex.value = AppNav.tabCart,
         ),
         const SizedBox(width: AppSizes.s4),
@@ -166,6 +167,10 @@ class _SearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final borderColor = AppColors.borderOf(context);
+    final textPrimary = AppColors.textPrimaryOf(context);
+    final textSecondary = AppColors.textSecondaryOf(context);
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(AppSizes.s16, AppSizes.s12, AppSizes.s16, AppSizes.s8),
       child: TextField(
@@ -173,15 +178,22 @@ class _SearchField extends StatelessWidget {
         focusNode: focusNode,
         onChanged: onChanged,
         textInputAction: TextInputAction.search,
+        style: TextStyle(color: textPrimary),
         decoration: InputDecoration(
+          filled: true,
+          fillColor: AppColors.surfaceOf(context),
           hintText: 'Tìm kiếm sản phẩm...',
-          prefixIcon: const Icon(Icons.search),
+          hintStyle: TextStyle(color: textSecondary),
+          prefixIcon: Icon(Icons.search, color: textSecondary),
           suffixIcon: showClear
-              ? IconButton(icon: const Icon(Icons.close), onPressed: onClear)
+              ? IconButton(
+                  icon: Icon(Icons.close, color: textSecondary),
+                  onPressed: onClear,
+                )
               : null,
           contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: AppSizes.s16),
-          border: _border(Colors.grey.shade300),
-          enabledBorder: _border(Colors.grey.shade300),
+          border: _border(borderColor),
+          enabledBorder: _border(borderColor),
           focusedBorder: _border(AppColors.primary, width: 2),
         ),
       ),
@@ -199,6 +211,10 @@ class _CategoryChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final categories = SampleData.categories;
+    final surfaceColor = AppColors.surfaceOf(context);
+    final borderColor = AppColors.borderOf(context);
+    final textPrimary = AppColors.textPrimaryOf(context);
+
     return SizedBox(
       height: 44,
       child: ListView.separated(
@@ -214,10 +230,10 @@ class _CategoryChips extends StatelessWidget {
             selected: isSelected,
             showCheckmark: false,
             selectedColor: AppColors.primary,
-            backgroundColor: AppColors.surface,
-            side: BorderSide(color: isSelected ? AppColors.primary : Colors.grey.shade300),
+            backgroundColor: surfaceColor,
+            side: BorderSide(color: isSelected ? AppColors.primary : borderColor),
             labelStyle: TextStyle(
-              color: isSelected ? Colors.white : AppColors.textPrimary,
+              color: isSelected ? Colors.white : textPrimary,
               fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
             ),
             onSelected: (_) => onSelected(category),

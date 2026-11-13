@@ -12,7 +12,7 @@ class QuantitySelector extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey.shade300),
+        border: Border.all(color: AppColors.borderOf(context)),
         borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
       ),
       child: Row(
@@ -24,7 +24,11 @@ class QuantitySelector extends StatelessWidget {
             child: Text(
               '$quantity',
               textAlign: TextAlign.center,
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBody),
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: AppSizes.fontBody,
+                color: AppColors.textPrimaryOf(context),
+              ),
             ),
           ),
           _StepButton(
@@ -54,7 +58,9 @@ class _StepButton extends StatelessWidget {
         child: Icon(
           icon,
           size: 18,
-          color: onTap == null ? AppColors.textSecondary : AppColors.textPrimary,
+          color: onTap == null
+              ? AppColors.textSecondaryOf(context)
+              : AppColors.textPrimaryOf(context),
         ),
       ),
     );

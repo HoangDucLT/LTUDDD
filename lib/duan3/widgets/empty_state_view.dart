@@ -29,21 +29,25 @@ class EmptyStateView extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 48,
-              backgroundColor: const Color(0xFFE3F2FD),
+              backgroundColor: AppColors.softBlueBgOf(context),
               child: Icon(icon, size: 48, color: AppColors.primary),
             ),
             const SizedBox(height: AppSizes.s24),
             Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textPrimaryOf(context),
+              ),
             ),
             const SizedBox(height: AppSizes.s8),
             Text(
               description,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: AppColors.textSecondary,
+              style: TextStyle(
+                color: AppColors.textSecondaryOf(context),
                 fontSize: AppSizes.fontBody,
                 height: 1.4,
               ),

@@ -32,7 +32,11 @@ class RatingRow extends StatelessWidget {
         const SizedBox(width: AppSizes.s4),
         Text(
           rating.toStringAsFixed(1),
-          style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontSize: fontSize,
+            fontWeight: FontWeight.bold,
+            color: AppColors.textPrimaryOf(context),
+          ),
         ),
         if (reviewCount > 0) ...[
           const SizedBox(width: 2),
@@ -42,7 +46,10 @@ class RatingRow extends StatelessWidget {
               maxLines: 1,
               softWrap: false,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: fontSize, color: AppColors.textSecondary),
+              style: TextStyle(
+                fontSize: fontSize,
+                color: AppColors.textSecondaryOf(context),
+              ),
             ),
           ),
         ],

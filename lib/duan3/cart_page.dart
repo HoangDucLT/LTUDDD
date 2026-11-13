@@ -32,18 +32,19 @@ class CartPage extends StatelessWidget {
       animation: CartService.instance,
       builder: (context, _) {
         final cart = CartService.instance;
+        final textPrimary = AppColors.textPrimaryOf(context);
         return Scaffold(
-          backgroundColor: AppColors.background,
+          backgroundColor: AppColors.backgroundOf(context),
           appBar: AppBar(
             title: Text(
               cart.isEmpty ? 'Giỏ hàng' : 'Giỏ hàng (${cart.totalQuantity})',
-              style: const TextStyle(
-                color: AppColors.textPrimary,
+              style: TextStyle(
+                color: textPrimary,
                 fontWeight: FontWeight.bold,
                 fontSize: 18,
               ),
             ),
-            backgroundColor: AppColors.surface,
+            backgroundColor: AppColors.surfaceOf(context),
             surfaceTintColor: Colors.transparent,
             elevation: 0.5,
             automaticallyImplyLeading: false,
@@ -145,8 +146,11 @@ class _CartItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final product = item.product;
+    final textPrimary = AppColors.textPrimaryOf(context);
+    final textSecondary = AppColors.textSecondaryOf(context);
+
     return Container(
-      color: AppColors.surface,
+      color: AppColors.surfaceOf(context),
       padding: const EdgeInsets.all(AppSizes.s12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -168,15 +172,16 @@ class _CartItemCard extends StatelessWidget {
                   product.name,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: AppSizes.fontBody,
                     fontWeight: FontWeight.w600,
+                    color: textPrimary,
                   ),
                 ),
                 const SizedBox(height: AppSizes.s4),
                 Text(
                   formatVnd(product.price),
-                  style: const TextStyle(color: AppColors.textSecondary),
+                  style: TextStyle(color: textSecondary),
                 ),
                 const SizedBox(height: AppSizes.s8),
                 Row(
@@ -219,10 +224,12 @@ class _SummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isFree = cart.shippingFee == 0;
+    final textPrimary = AppColors.textPrimaryOf(context);
+
     return Container(
       padding: const EdgeInsets.all(AppSizes.s16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
       ),
       child: Column(
@@ -232,11 +239,11 @@ class _SummaryCard extends StatelessWidget {
           _SummaryRow(
             label: 'Phí vận chuyển',
             value: isFree ? 'Miễn phí' : formatVnd(cart.shippingFee),
-            valueColor: isFree ? AppColors.success : AppColors.textPrimary,
+            valueColor: isFree ? AppColors.success : textPrimary,
           ),
           const SizedBox(height: AppSizes.s12),
           _ShippingHint(cart: cart),
-          const Divider(height: AppSizes.s24),
+          Divider(height: AppSizes.s24, color: AppColors.dividerOf(context)),
           _SummaryRow(
             label: 'Tổng cộng',
             value: formatVnd(cart.total),
@@ -253,24 +260,32 @@ class _SummaryRow extends StatelessWidget {
   const _SummaryRow({
     required this.label,
     required this.value,
-    this.valueColor = AppColors.textPrimary,
+    this.valueColor,
     this.bold = false,
   });
 
   final String label;
   final String value;
-  final Color valueColor;
+  final Color? valueColor;
   final bool bold;
 
   @override
   Widget build(BuildContext context) {
     final weight = bold ? FontWeight.bold : FontWeight.normal;
     final size = bold ? AppSizes.fontSubtitle : AppSizes.fontBody;
+    final textPrimary = AppColors.textPrimaryOf(context);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: TextStyle(fontSize: size, fontWeight: weight)),
-        Text(value, style: TextStyle(fontSize: size, fontWeight: FontWeight.bold, color: valueColor)),
+        Text(label, style: TextStyle(fontSize: size, fontWeight: weight, color: textPrimary)),
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: size,
+            fontWeight: FontWeight.bold,
+            color: valueColor ?? textPrimary,
+          ),
+        ),
       ],
     );
   }
@@ -304,7 +319,10 @@ class _ShippingHint extends StatelessWidget {
       children: [
         Text(
           'Mua thêm ${formatVnd(remaining)} để được miễn phí vận chuyển',
-          style: const TextStyle(color: AppColors.textSecondary, fontSize: AppSizes.fontCaption),
+          style: TextStyle(
+            color: AppColors.textSecondaryOf(context),
+            fontSize: AppSizes.fontCaption,
+          ),
         ),
         const SizedBox(height: AppSizes.s8),
         ClipRRect(
@@ -312,7 +330,7 @@ class _ShippingHint extends StatelessWidget {
           child: LinearProgressIndicator(
             value: cart.subtotal / AppConfig.freeShippingThreshold,
             minHeight: 6,
-            backgroundColor: Colors.grey.shade200,
+            backgroundColor: AppColors.dividerOf(context),
             color: AppColors.primary,
           ),
         ),
@@ -330,9 +348,15 @@ class _CheckoutBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
-        boxShadow: [BoxShadow(color: AppColors.shadow, blurRadius: 8, offset: Offset(0, -2))],
+      decoration: BoxDecoration(
+        color: AppColors.surfaceOf(context),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.shadowOf(context),
+            blurRadius: 8,
+            offset: const Offset(0, -2),
+          ),
+        ],
       ),
       child: SafeArea(
         top: false,
@@ -345,10 +369,10 @@ class _CheckoutBar extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Tổng cộng',
                       style: TextStyle(
-                        color: AppColors.textSecondary,
+                        color: AppColors.textSecondaryOf(context),
                         fontSize: AppSizes.fontCaption,
                       ),
                     ),

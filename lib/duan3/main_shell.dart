@@ -28,6 +28,7 @@ class _MainShellState extends State<MainShell> {
       valueListenable: AppNav.tabIndex,
       builder: (context, index, _) {
         return Scaffold(
+          backgroundColor: AppColors.backgroundOf(context),
           body: IndexedStack(
             index: index,
             children: const [
@@ -40,9 +41,9 @@ class _MainShellState extends State<MainShell> {
             currentIndex: index,
             onTap: (i) => AppNav.tabIndex.value = i,
             type: BottomNavigationBarType.fixed,
-            backgroundColor: AppColors.surface,
+            backgroundColor: AppColors.surfaceOf(context),
             selectedItemColor: AppColors.primary,
-            unselectedItemColor: AppColors.textSecondary,
+            unselectedItemColor: AppColors.textSecondaryOf(context),
             items: const [
               BottomNavigationBarItem(
                 icon: Icon(Icons.storefront_outlined),

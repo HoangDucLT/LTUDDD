@@ -43,7 +43,7 @@ class ProductDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.backgroundOf(context),
       body: CustomScrollView(
         slivers: [
           _DetailAppBar(product: product),
@@ -74,11 +74,11 @@ class _DetailAppBar extends StatelessWidget {
     return SliverAppBar(
       pinned: true,
       expandedHeight: AppSizes.detailImageHeight,
-      backgroundColor: AppColors.surface,
+      backgroundColor: AppColors.surfaceOf(context),
       surfaceTintColor: Colors.transparent,
       automaticallyImplyLeading: false,
       leadingWidth: AppSizes.iconButton + AppSizes.s16,
-      // Nút quay lại và yêu thích nổi trên ảnh, nền tròn trắng mờ
+      // Nút quay lại và yêu thích nổi trên ảnh, nền tròn mờ
       leading: Padding(
         padding: const EdgeInsets.only(left: AppSizes.s12),
         child: Center(
@@ -115,15 +115,17 @@ class _CollapsingHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final collapsed = 1.0 - _expandedFraction(context);
     final titleOpacity = ((collapsed - 0.6) / 0.4).clamp(0.0, 1.0).toDouble();
+    final surfaceColor = AppColors.surfaceOf(context);
+    final textPrimary = AppColors.textPrimaryOf(context);
 
     return Stack(
       fit: StackFit.expand,
       children: [
         _ImageGallery(product: product),
-        // Lớp nền trắng hiện dần khi ảnh thu lại
+        // Lớp nền hiện dần khi ảnh thu lại
         IgnorePointer(
           child: ColoredBox(
-            color: AppColors.surface.withAlpha((collapsed * 255).round()),
+            color: surfaceColor.withAlpha((collapsed * 255).round()),
           ),
         ),
         Positioned(
@@ -140,10 +142,10 @@ class _CollapsingHeader extends StatelessWidget {
                   product.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: AppSizes.fontSubtitle,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.textPrimary,
+                    color: textPrimary,
                   ),
                 ),
               ),
@@ -155,7 +157,8 @@ class _CollapsingHeader extends StatelessWidget {
   }
 }
 
-/// Ảnh vuốt ngang được, có dấu chấm chỉ vị trí ảnh đang xem.
+/// Ảnh vuốt ngang được (cả cảm ứng, chuột, nút mũi tên và chấm tròn),
+/// có dấu chấm và bộ đếm chỉ vị trí ảnh đang xem.
 class _ImageGallery extends StatefulWidget {
   const _ImageGallery({required this.product});
 
@@ -168,13 +171,28 @@ class _ImageGallery extends StatefulWidget {
 class _ImageGalleryState extends State<_ImageGallery> {
   static const int _imageCount = 3;
 
-  final _controller = PageController();
+  late final PageController _controller;
   int _current = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = PageController();
+  }
 
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
+  }
+
+  void _goToPage(int index) {
+    if (index < 0 || index >= _imageCount) return;
+    _controller.animateToPage(
+      index,
+      duration: const Duration(milliseconds: 280),
+      curve: Curves.easeOutCubic,
+    );
   }
 
   Widget _buildPage(int index) {
@@ -189,15 +207,67 @@ class _ImageGalleryState extends State<_ImageGallery> {
       children: [
         PageView.builder(
           controller: _controller,
+          physics: const BouncingScrollPhysics(),
           itemCount: _imageCount,
           onPageChanged: (index) => setState(() => _current = index),
           itemBuilder: (context, index) => _buildPage(index),
         ),
+        if (_current > 0)
+          Positioned(
+            left: AppSizes.s12,
+            top: 0,
+            bottom: 0,
+            child: Center(
+              child: RoundIconButton(
+                icon: Icons.chevron_left,
+                size: 32,
+                onTap: () => _goToPage(_current - 1),
+              ),
+            ),
+          ),
+        if (_current < _imageCount - 1)
+          Positioned(
+            right: AppSizes.s12,
+            top: 0,
+            bottom: 0,
+            child: Center(
+              child: RoundIconButton(
+                icon: Icons.chevron_right,
+                size: 32,
+                onTap: () => _goToPage(_current + 1),
+              ),
+            ),
+          ),
         Positioned(
           left: 0,
           right: 0,
+          bottom: AppSizes.s8,
+          child: PageDots(
+            count: _imageCount,
+            current: _current,
+            onDotTap: _goToPage,
+          ),
+        ),
+        Positioned(
+          right: AppSizes.s12,
           bottom: AppSizes.s12,
-          child: PageDots(count: _imageCount, current: _current),
+          child: IgnorePointer(
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: Colors.black54,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                '${_current + 1}/$_imageCount',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: AppSizes.fontCaption,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ),
         ),
       ],
     );
@@ -211,15 +281,22 @@ class _ProductInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textPrimary = AppColors.textPrimaryOf(context);
+    final textSecondary = AppColors.textSecondaryOf(context);
+
     return Container(
-      color: AppColors.surface,
+      color: AppColors.surfaceOf(context),
       padding: const EdgeInsets.all(AppSizes.s16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             product.name,
-            style: const TextStyle(fontSize: AppSizes.fontTitle, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: AppSizes.fontTitle,
+              fontWeight: FontWeight.bold,
+              color: textPrimary,
+            ),
           ),
           const SizedBox(height: AppSizes.s8),
           RatingRow(
@@ -245,8 +322,8 @@ class _ProductInfo extends StatelessWidget {
               if (product.hasDiscount) ...[
                 Text(
                   formatVnd(product.originalPrice),
-                  style: const TextStyle(
-                    color: AppColors.textSecondary,
+                  style: TextStyle(
+                    color: textSecondary,
                     decoration: TextDecoration.lineThrough,
                   ),
                 ),
@@ -270,7 +347,7 @@ class _SectionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: AppColors.surface,
+      color: AppColors.surfaceOf(context),
       margin: const EdgeInsets.only(top: AppSizes.s8),
       padding: const EdgeInsets.all(AppSizes.s16),
       child: Column(
@@ -278,7 +355,11 @@ class _SectionCard extends StatelessWidget {
         children: [
           Text(
             title,
-            style: const TextStyle(fontSize: AppSizes.fontSubtitle, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: AppSizes.fontSubtitle,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textPrimaryOf(context),
+            ),
           ),
           const SizedBox(height: AppSizes.s8),
           child,
@@ -301,10 +382,10 @@ class _DescriptionSection extends StatelessWidget {
       child: ExpandableText(
         text: text,
         trimLines: 3,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: AppSizes.fontBody,
           height: 1.5,
-          color: AppColors.textPrimary,
+          color: AppColors.textPrimaryOf(context),
         ),
       ),
     );
@@ -329,6 +410,7 @@ class _PolicySection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textPrimary = AppColors.textPrimaryOf(context);
     return _SectionCard(
       title: 'Chính sách',
       child: Column(
@@ -340,7 +422,12 @@ class _PolicySection extends StatelessWidget {
                 children: [
                   Icon(policy.icon, color: AppColors.primary),
                   const SizedBox(width: AppSizes.s12),
-                  Expanded(child: Text(policy.text)),
+                  Expanded(
+                    child: Text(
+                      policy.text,
+                      style: TextStyle(color: textPrimary),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -390,6 +477,7 @@ class _ReviewTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textPrimary = AppColors.textPrimaryOf(context);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSizes.s8),
       child: Row(
@@ -397,7 +485,7 @@ class _ReviewTile extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 18,
-            backgroundColor: const Color(0xFFE3F2FD),
+            backgroundColor: AppColors.softBlueBgOf(context),
             child: Text(name[0], style: const TextStyle(color: AppColors.primary)),
           ),
           const SizedBox(width: AppSizes.s12),
@@ -405,10 +493,16 @@ class _ReviewTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(name, style: const TextStyle(fontWeight: FontWeight.bold)),
+                Text(
+                  name,
+                  style: TextStyle(fontWeight: FontWeight.bold, color: textPrimary),
+                ),
                 RatingRow(rating: stars.toDouble(), reviewCount: 0, starSize: 14),
                 const SizedBox(height: AppSizes.s4),
-                Text(comment, style: const TextStyle(height: 1.4)),
+                Text(
+                  comment,
+                  style: TextStyle(height: 1.4, color: textPrimary),
+                ),
               ],
             ),
           ),
@@ -432,9 +526,15 @@ class _BottomActionBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
-        boxShadow: [BoxShadow(color: AppColors.shadow, blurRadius: 8, offset: Offset(0, -2))],
+      decoration: BoxDecoration(
+        color: AppColors.surfaceOf(context),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.shadowOf(context),
+            blurRadius: 8,
+            offset: const Offset(0, -2),
+          ),
+        ],
       ),
       child: SafeArea(
         top: false,
