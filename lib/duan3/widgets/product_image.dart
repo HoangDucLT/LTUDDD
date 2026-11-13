@@ -2,45 +2,11 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../models/product.dart';
 
-/// Ảnh sản phẩm. Ưu tiên ảnh thật (mạng hoặc asset); đang tải hoặc lỗi thì
-/// hiện ảnh minh họa nền chuyển sắc. [variant] chọn ảnh thứ mấy trong danh sách
-/// (dùng cho thư viện ảnh vuốt ngang ở màn chi tiết).
+/// Ảnh minh họa sản phẩm (nền chuyển sắc + biểu tượng), chạy được khi không có mạng.
+/// Khi có ảnh thật, chỉ cần thay thân widget này bằng Image.asset / Image.network.
+/// [variant] dùng để tạo các "ảnh" khác nhau cho thư viện ảnh ở màn chi tiết.
 class ProductImage extends StatelessWidget {
   const ProductImage({super.key, required this.product, this.variant = 0});
-
-  final Product product;
-  final int variant;
-
-  String? get _source {
-    if (product.images.isEmpty) return null;
-    return product.images[variant % product.images.length];
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final source = _source;
-    final placeholder = _GradientPlaceholder(product: product, variant: variant);
-    if (source == null) return placeholder;
-
-    Widget errorBuilder(BuildContext _, Object __, StackTrace? ___) => placeholder;
-
-    return SizedBox.expand(
-      child: source.startsWith('assets/')
-          ? Image.asset(source, fit: BoxFit.cover, errorBuilder: errorBuilder)
-          : Image.network(
-              source,
-              fit: BoxFit.cover,
-              errorBuilder: errorBuilder,
-              loadingBuilder: (context, child, progress) =>
-                  progress == null ? child : placeholder,
-            ),
-    );
-  }
-}
-
-/// Ảnh minh họa (nền chuyển sắc + biểu tượng) khi chưa có ảnh thật.
-class _GradientPlaceholder extends StatelessWidget {
-  const _GradientPlaceholder({required this.product, required this.variant});
 
   final Product product;
   final int variant;

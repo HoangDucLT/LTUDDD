@@ -12,7 +12,6 @@ class Product {
     required this.description,
     required this.color,
     required this.icon,
-    this.images = const [],
   });
 
   final int id;
@@ -23,9 +22,8 @@ class Product {
   final double rating;
   final int reviewCount;
   final String description;
-  final Color color; // màu nền ảnh minh họa (dùng khi chưa có ảnh)
+  final Color color; // màu nền ảnh minh họa
   final IconData icon; // biểu tượng ảnh minh họa
-  final List<String> images; // link https://... hoặc đường dẫn assets/...
 
   bool get hasDiscount => originalPrice > price;
 
@@ -34,19 +32,4 @@ class Product {
 
   /// Tag Hero dùng chung giữa thẻ sản phẩm và màn chi tiết.
   String get heroTag => 'product-image-$id';
-
-  /// Trả về bản sao của sản phẩm với danh sách ảnh mới.
-  Product withImages(List<String> images) => Product(
-        id: id,
-        name: name,
-        category: category,
-        price: price,
-        originalPrice: originalPrice,
-        rating: rating,
-        reviewCount: reviewCount,
-        description: description,
-        color: color,
-        icon: icon,
-        images: images,
-      );
 }

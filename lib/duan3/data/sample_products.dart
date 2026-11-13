@@ -21,7 +21,7 @@ class SampleData {
     'Gia dụng',
   ];
 
-  static final List<Product> _baseProducts = [
+  static final List<Product> products = [
     const Product(
       id: 1,
       name: 'iPhone 15 Pro Max 256GB Titan Tự Nhiên',
@@ -167,29 +167,4 @@ class SampleData {
       icon: Icons.local_cafe,
     ),
   ];
-
-  /// Ảnh theo id sản phẩm: đường dẫn asset (assets/images/...) hoặc link https://...
-  static const Map<int, List<String>> _images = {
-    1: ['assets/images/p1_1.jpg', 'assets/images/p1_2.jpg', 'assets/images/p1_3.jpg'],
-    2: ['assets/images/p2_1.jpg', 'assets/images/p2_2.jpg', 'assets/images/p2_3.jpg'],
-    3: ['assets/images/p3_1.jpg', 'assets/images/p3_2.jpg', 'assets/images/p3_3.jpg'],
-    4: ['assets/images/p4_1.jpg', 'assets/images/p4_2.jpg', 'assets/images/p4_3.jpg'],
-    5: ['assets/images/p5_1.jpg', 'assets/images/p5_2.jpg', 'assets/images/p5_3.jpg'],
-    6: ['assets/images/p6_1.jpg', 'assets/images/p6_2.jpg', 'assets/images/p6_3.jpg'],
-    7: ['assets/images/p7_1.jpg', 'assets/images/p7_2.jpg', 'assets/images/p7_3.jpg'],
-    8: ['assets/images/p8_1.jpg', 'assets/images/p8_2.jpg', 'assets/images/p8_3.jpg'],
-    9: ['assets/images/p9_1.jpg', 'assets/images/p9_2.jpg', 'assets/images/p9_3.jpg'],
-    10: ['assets/images/p10_1.jpg', 'assets/images/p10_2.jpg', 'assets/images/p10_3.jpg'],
-    11: ['assets/images/p11_1.jpg', 'assets/images/p11_2.jpg', 'assets/images/p11_3.jpg'],
-    12: ['assets/images/p12_1.jpg', 'assets/images/p12_2.jpg', 'assets/images/p12_3.jpg'],
-  };
-
-  /// Sản phẩm nào chưa khai báo ảnh thì dùng ảnh mẫu từ mạng (dự phòng).
-  static List<String> _imagesFor(int id) =>
-      _images[id] ??
-      List.generate(3, (i) => 'https://picsum.photos/seed/shop$id-$i/600/600');
-
-  /// Danh sách sản phẩm dùng trong ứng dụng (đã gắn ảnh).
-  static final List<Product> products =
-      _baseProducts.map((p) => p.withImages(_imagesFor(p.id))).toList();
 }
