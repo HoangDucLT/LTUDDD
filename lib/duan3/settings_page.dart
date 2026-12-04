@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'constants/app_constants.dart';
-import 'login_page.dart';
 import 'services/app_settings.dart';
 import 'user_database.dart';
+import 'utils/logout_dialog.dart';
+import 'widgets/circle_icon.dart';
 
+/// GD 4 · Màn hình Cài đặt (mở từ icon bánh răng ở tab Tài khoản)
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
 
@@ -35,8 +37,6 @@ class _SettingsPageState extends State<SettingsPage> {
       case 'Rất lớn':
       case 'Extra Large':
         return 1.3;
-      case 'Vừa':
-      case 'Medium':
       default:
         return 1.0;
     }
@@ -45,7 +45,7 @@ class _SettingsPageState extends State<SettingsPage> {
   final Map<String, Map<String, String>> _localizedTexts = {
     'Tiếng Việt': {
       'title': 'Cài đặt',
-      'group1': 'THÔNG BÁO & BẢO MẬT',
+      'group1': 'TÀI KHOẢN',
       'notif': 'Nhận thông báo',
       'darkMode': 'Chế độ tối',
       'remember': 'Nhớ đăng nhập',
@@ -64,7 +64,7 @@ class _SettingsPageState extends State<SettingsPage> {
     },
     'English': {
       'title': 'Settings',
-      'group1': 'NOTIFICATIONS & SECURITY',
+      'group1': 'ACCOUNT',
       'notif': 'Receive notifications',
       'darkMode': 'Dark mode',
       'remember': 'Remember login',
@@ -83,7 +83,7 @@ class _SettingsPageState extends State<SettingsPage> {
     },
     'Français': {
       'title': 'Paramètres',
-      'group1': 'NOTIFICATIONS ET SÉCURITÉ',
+      'group1': 'COMPTE',
       'notif': 'Recevoir des notifications',
       'darkMode': 'Mode sombre',
       'remember': 'Se souvenir de moi',
@@ -102,7 +102,7 @@ class _SettingsPageState extends State<SettingsPage> {
     },
     '日本語': {
       'title': '設定',
-      'group1': '通知とセキュリティ',
+      'group1': 'アカウント',
       'notif': '通知を受け取る',
       'darkMode': 'ダークモード',
       'remember': 'ログイン状態を保存',
@@ -139,21 +139,20 @@ class _SettingsPageState extends State<SettingsPage> {
     required ValueChanged<String> onSelect,
   }) {
     final isDark = AppColors.isDark(context);
-    final cardColor = AppColors.surfaceOf(context);
     final textColor = AppColors.textPrimaryOf(context);
 
-    showModalBottomSheet(
+    showModalBottomSheet<void>(
       context: context,
-      backgroundColor: cardColor,
+      backgroundColor: AppColors.surfaceOf(context),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
-      builder: (context) {
+      builder: (sheetContext) {
         return SafeArea(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSizes.s12),
               Container(
                 width: 40,
                 height: 4,
@@ -163,7 +162,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.all(16.0),
+                padding: const EdgeInsets.all(AppSizes.s16),
                 child: Text(
                   title,
                   style: TextStyle(
@@ -188,11 +187,11 @@ class _SettingsPageState extends State<SettingsPage> {
                   trailing: isSelected ? const Icon(Icons.check, color: Colors.blue) : null,
                   onTap: () {
                     onSelect(option);
-                    Navigator.pop(context);
+                    Navigator.pop(sheetContext);
                   },
                 );
               }),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSizes.s12),
             ],
           ),
         );
@@ -200,60 +199,181 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  void _showLogoutDialog() {
-    final cardColor = AppColors.surfaceOf(context);
-    final textColor = AppColors.textPrimaryOf(context);
-    final subtitleColor = AppColors.textSecondaryOf(context);
+  TextStyle _titleStyle() =>
+      TextStyle(color: AppColors.textPrimaryOf(context), fontSize: 15 * _fontScale);
 
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          backgroundColor: cardColor,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          title: Text(
-            _getText('logoutTitle'),
-            style: TextStyle(
-              fontSize: 18 * _fontScale,
-              fontWeight: FontWeight.bold,
-              color: textColor,
+  TextStyle _subtitleStyle(double size) =>
+      TextStyle(color: AppColors.textSecondaryOf(context), fontSize: size * _fontScale);
+
+  Widget _groupTitle(String text) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSizes.s16, vertical: AppSizes.s8),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 12 * _fontScale,
+          fontWeight: FontWeight.bold,
+          color: AppColors.textSecondaryOf(context),
+        ),
+      ),
+    );
+  }
+
+  Widget _divider() => Divider(height: 1, indent: 72, color: AppColors.dividerOf(context));
+
+  Widget _switchTile({
+    required IconData icon,
+    required String title,
+    required bool value,
+    required ValueChanged<bool> onChanged,
+    Widget? subtitle,
+  }) {
+    return SwitchListTile(
+      secondary: CircleIcon(icon),
+      title: Text(title, style: _titleStyle()),
+      subtitle: subtitle,
+      value: value,
+      activeColor: Colors.blue,
+      onChanged: onChanged,
+    );
+  }
+
+  Widget _arrowTile({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+  }) {
+    return ListTile(
+      leading: CircleIcon(icon),
+      title: Text(title, style: _titleStyle()),
+      subtitle: Text(subtitle, style: _subtitleStyle(13)),
+      trailing: Icon(Icons.chevron_right, color: AppColors.textSecondaryOf(context)),
+      onTap: onTap,
+    );
+  }
+
+  Widget _accountGroup(bool isDark) {
+    return Container(
+      color: AppColors.surfaceOf(context),
+      child: Column(
+        children: [
+          _switchTile(
+            icon: Icons.notifications_outlined,
+            title: _getText('notif'),
+            value: _receiveNotifications,
+            onChanged: (value) => setState(() => _receiveNotifications = value),
+          ),
+          _divider(),
+          _switchTile(
+            icon: Icons.dark_mode_outlined,
+            title: _getText('darkMode'),
+            value: isDark,
+            onChanged: AppSettings.setDarkMode,
+          ),
+          _divider(),
+          _switchTile(
+            icon: Icons.lock_clock_outlined,
+            title: _getText('remember'),
+            subtitle: _rememberLogin
+                ? Text(
+                    '${_getText('lastLogin')}: ${UserDatabase.getLastLoginFormatted()}',
+                    style: _subtitleStyle(12),
+                  )
+                : null,
+            value: _rememberLogin,
+            onChanged: (value) {
+              setState(() {
+                _rememberLogin = value;
+                UserDatabase.rememberLogin = value;
+              });
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _appGroup() {
+    return Container(
+      color: AppColors.surfaceOf(context),
+      child: Column(
+        children: [
+          _arrowTile(
+            icon: Icons.language,
+            title: _getText('lang'),
+            subtitle: _selectedLanguage,
+            onTap: () => _showSelectionBottomSheet(
+              title: _getText('selectLang'),
+              options: const ['Tiếng Việt', 'English', 'Français', '日本語'],
+              currentValue: _selectedLanguage,
+              onSelect: _changeLanguage,
             ),
           ),
-          content: Text(
-            _getText('logoutMsg'),
-            style: TextStyle(
-              fontSize: 14 * _fontScale,
-              color: textColor,
+          _divider(),
+          _arrowTile(
+            icon: Icons.text_fields,
+            title: _getText('fontSize'),
+            subtitle: _selectedFontSize,
+            onTap: () => _showSelectionBottomSheet(
+              title: _getText('selectFont'),
+              options: _fontSizeOptions,
+              currentValue: _selectedFontSize,
+              onSelect: (val) => setState(() => _selectedFontSize = val),
             ),
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text(
-                _getText('cancel'),
-                style: TextStyle(color: subtitleColor, fontSize: 14 * _fontScale),
-              ),
+          _divider(),
+          _arrowTile(
+            icon: Icons.info_outline,
+            title: _getText('about'),
+            subtitle: _getText('version'),
+            onTap: () => showAboutDialog(
+              context: context,
+              applicationName: 'ShopEasy',
+              applicationVersion: '1.0.0',
             ),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pop(context);
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (context) => const LoginPage()),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-              ),
-              child: Text(
-                _getText('logout'),
-                style: TextStyle(color: Colors.white, fontSize: 14 * _fontScale),
-              ),
-            ),
-          ],
-        );
-      },
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _changeLanguage(String value) {
+    setState(() {
+      _selectedLanguage = value;
+      if (value == 'English' && _selectedFontSize == 'Vừa') {
+        _selectedFontSize = 'Medium';
+      } else if (value == 'Tiếng Việt' && _selectedFontSize == 'Medium') {
+        _selectedFontSize = 'Vừa';
+      }
+    });
+  }
+
+  Widget _logoutButton() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSizes.s16),
+      child: OutlinedButton(
+        onPressed: () => confirmLogout(
+          context,
+          title: _getText('logoutTitle'),
+          message: _getText('logoutMsg'),
+          cancelLabel: _getText('cancel'),
+          confirmLabel: _getText('logout'),
+        ),
+        style: OutlinedButton.styleFrom(
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          side: const BorderSide(color: Colors.red),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        ),
+        child: Text(
+          _getText('logout'),
+          style: TextStyle(
+            color: Colors.red,
+            fontSize: 16 * _fontScale,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
     );
   }
 
@@ -262,213 +382,31 @@ class _SettingsPageState extends State<SettingsPage> {
     return ValueListenableBuilder<bool>(
       valueListenable: AppSettings.isDarkMode,
       builder: (context, isDark, _) {
-        final backgroundColor = AppColors.backgroundOf(context);
-        final cardColor = AppColors.surfaceOf(context);
-        final textColor = AppColors.textPrimaryOf(context);
-        final subtitleColor = AppColors.textSecondaryOf(context);
-        final dividerColor = AppColors.dividerOf(context);
-
         return Scaffold(
-          backgroundColor: backgroundColor,
+          backgroundColor: AppColors.backgroundOf(context),
           appBar: AppBar(
             title: Text(
               _getText('title'),
               style: TextStyle(
-                color: textColor,
+                color: AppColors.textPrimaryOf(context),
                 fontWeight: FontWeight.bold,
                 fontSize: 18 * _fontScale,
               ),
             ),
-            backgroundColor: cardColor,
+            backgroundColor: AppColors.surfaceOf(context),
+            surfaceTintColor: Colors.transparent,
             elevation: 0.5,
-            automaticallyImplyLeading: false,
           ),
           body: ListView(
-            padding: const EdgeInsets.symmetric(vertical: 16),
+            padding: const EdgeInsets.symmetric(vertical: AppSizes.s16),
             children: [
-              // NHÓM 1: THÔNG BÁO & BẢO MẬT
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                child: Text(
-                  _getText('group1'),
-                  style: TextStyle(
-                    fontSize: 12 * _fontScale,
-                    fontWeight: FontWeight.bold,
-                    color: subtitleColor,
-                  ),
-                ),
-              ),
-              Container(
-                color: cardColor,
-                child: Column(
-                  children: [
-                    SwitchListTile(
-                      title: Text(
-                        _getText('notif'),
-                        style: TextStyle(color: textColor, fontSize: 15 * _fontScale),
-                      ),
-                      value: _receiveNotifications,
-                      activeColor: Colors.blue,
-                      onChanged: (value) {
-                        setState(() {
-                          _receiveNotifications = value;
-                        });
-                      },
-                    ),
-                    Divider(height: 1, indent: 16, color: dividerColor),
-
-                    SwitchListTile(
-                      title: Text(
-                        _getText('darkMode'),
-                        style: TextStyle(color: textColor, fontSize: 15 * _fontScale),
-                      ),
-                      value: isDark,
-                      activeColor: Colors.blue,
-                      onChanged: (value) {
-                        AppSettings.setDarkMode(value);
-                      },
-                    ),
-                    Divider(height: 1, indent: 16, color: dividerColor),
-
-                    // Nhớ đăng nhập và hiển thị thời gian đăng nhập gần nhất
-                    SwitchListTile(
-                      title: Text(
-                        _getText('remember'),
-                        style: TextStyle(color: textColor, fontSize: 15 * _fontScale),
-                      ),
-                      subtitle: _rememberLogin
-                          ? Text(
-                              '${_getText('lastLogin')}: ${UserDatabase.getLastLoginFormatted()}',
-                              style: TextStyle(color: subtitleColor, fontSize: 12 * _fontScale),
-                            )
-                          : null,
-                      value: _rememberLogin,
-                      activeColor: Colors.blue,
-                      onChanged: (value) {
-                        setState(() {
-                          _rememberLogin = value;
-                          UserDatabase.rememberLogin = value;
-                        });
-                      },
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 24),
-
-              // NHÓM 2: ỨNG DỤNG
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                child: Text(
-                  _getText('group2'),
-                  style: TextStyle(
-                    fontSize: 12 * _fontScale,
-                    fontWeight: FontWeight.bold,
-                    color: subtitleColor,
-                  ),
-                ),
-              ),
-              Container(
-                color: cardColor,
-                child: Column(
-                  children: [
-                    ListTile(
-                      title: Text(
-                        _getText('lang'),
-                        style: TextStyle(color: textColor, fontSize: 15 * _fontScale),
-                      ),
-                      subtitle: Text(
-                        _selectedLanguage,
-                        style: TextStyle(color: subtitleColor, fontSize: 13 * _fontScale),
-                      ),
-                      trailing: Icon(Icons.chevron_right, color: subtitleColor),
-                      onTap: () {
-                        _showSelectionBottomSheet(
-                          title: _getText('selectLang'),
-                          options: ['Tiếng Việt', 'English', 'Français', '日本語'],
-                          currentValue: _selectedLanguage,
-                          onSelect: (val) {
-                            setState(() {
-                              _selectedLanguage = val;
-                              if (val == 'English' && _selectedFontSize == 'Vừa') {
-                                _selectedFontSize = 'Medium';
-                              } else if (val == 'Tiếng Việt' && _selectedFontSize == 'Medium') {
-                                _selectedFontSize = 'Vừa';
-                              }
-                            });
-                          },
-                        );
-                      },
-                    ),
-                    Divider(height: 1, indent: 16, color: dividerColor),
-
-                    ListTile(
-                      title: Text(
-                        _getText('fontSize'),
-                        style: TextStyle(color: textColor, fontSize: 15 * _fontScale),
-                      ),
-                      subtitle: Text(
-                        _selectedFontSize,
-                        style: TextStyle(color: subtitleColor, fontSize: 13 * _fontScale),
-                      ),
-                      trailing: Icon(Icons.chevron_right, color: subtitleColor),
-                      onTap: () {
-                        _showSelectionBottomSheet(
-                          title: _getText('selectFont'),
-                          options: _fontSizeOptions,
-                          currentValue: _selectedFontSize,
-                          onSelect: (val) => setState(() => _selectedFontSize = val),
-                        );
-                      },
-                    ),
-                    Divider(height: 1, indent: 16, color: dividerColor),
-
-                    ListTile(
-                      title: Text(
-                        _getText('about'),
-                        style: TextStyle(color: textColor, fontSize: 15 * _fontScale),
-                      ),
-                      subtitle: Text(
-                        _getText('version'),
-                        style: TextStyle(color: subtitleColor, fontSize: 13 * _fontScale),
-                      ),
-                      trailing: Icon(Icons.chevron_right, color: subtitleColor),
-                      onTap: () {
-                        showAboutDialog(
-                          context: context,
-                          applicationName: _getText('title'),
-                          applicationVersion: '1.0.0',
-                        );
-                      },
-                    ),
-                  ],
-                ),
-              ),
-
+              _groupTitle(_getText('group1')),
+              _accountGroup(isDark),
+              const SizedBox(height: AppSizes.s24),
+              _groupTitle(_getText('group2')),
+              _appGroup(),
               const SizedBox(height: 32),
-
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: OutlinedButton(
-                  onPressed: _showLogoutDialog,
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    side: const BorderSide(color: Colors.red),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                  child: Text(
-                    _getText('logout'),
-                    style: TextStyle(
-                      color: Colors.red,
-                      fontSize: 16 * _fontScale,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
+              _logoutButton(),
             ],
           ),
         );

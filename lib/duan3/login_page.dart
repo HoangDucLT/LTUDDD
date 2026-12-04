@@ -21,9 +21,10 @@ class _LoginPageState extends State<LoginPage> {
   @override
   void initState() {
     super.initState();
-    // Tự động điền email nếu bật tính năng Nhớ đăng nhập
-    if (UserDatabase.rememberLogin && UserDatabase.currentUserEmail != null) {
-      _emailController.text = UserDatabase.currentUserEmail!;
+    final remembered = UserDatabase.rememberLogin ? UserDatabase.currentUserEmail : null;
+    _emailController.text = remembered ?? UserDatabase.adminEmail;
+    if (_emailController.text == UserDatabase.adminEmail) {
+      _passwordController.text = UserDatabase.adminPassword; // điền sẵn mật khẩu admin
     }
   }
 
@@ -103,7 +104,7 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Tên Ứng Dụng',
+                    'ShopEasy',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 22,
@@ -113,7 +114,7 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Dòng giới thiệu ngắn về ứng dụng của bạn',
+                    'Mua sắm nhanh, giao hàng tận nơi',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: textSecondary, fontSize: 13),
                   ),

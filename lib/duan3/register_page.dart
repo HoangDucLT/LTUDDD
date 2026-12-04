@@ -36,7 +36,7 @@ class _RegisterPageState extends State<RegisterPage> {
       final password = _passwordController.text;
 
       // Lưu tài khoản vào cơ sở dữ liệu tạm thời
-      bool isSuccess = UserDatabase.register(email, password);
+      bool isSuccess = UserDatabase.register(email, password, name: _nameController.text);
 
       if (!isSuccess) {
         ScaffoldMessenger.of(context).showSnackBar(

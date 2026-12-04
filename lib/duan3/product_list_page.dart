@@ -115,7 +115,7 @@ class _ProductListPageState extends State<ProductListPage> {
     final textPrimary = AppColors.textPrimaryOf(context);
     return AppBar(
       title: Text(
-        'Cửa hàng',
+        'ShopEasy',
         style: TextStyle(
           color: textPrimary,
           fontWeight: FontWeight.bold,
@@ -182,7 +182,7 @@ class _SearchField extends StatelessWidget {
         decoration: InputDecoration(
           filled: true,
           fillColor: AppColors.surfaceOf(context),
-          hintText: 'Tìm kiếm sản phẩm...',
+          hintText: 'Tìm sản phẩm...',
           hintStyle: TextStyle(color: textSecondary),
           prefixIcon: Icon(Icons.search, color: textSecondary),
           suffixIcon: showClear

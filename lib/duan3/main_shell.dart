@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
+import 'account_page.dart';
 import 'cart_page.dart';
 import 'constants/app_constants.dart';
 import 'product_list_page.dart';
 import 'services/app_nav.dart';
-import 'settings_page.dart';
 import 'widgets/cart_badge_icon.dart';
 
-/// Khung chính sau khi đăng nhập: thanh điều hướng dưới với 3 mục
-/// (Sản phẩm · Giỏ hàng · Cài đặt). IndexedStack giữ nguyên trạng thái từng tab.
+/// Khung chính sau khi đăng nhập: NavigationBar 3 mục
+/// (Sản phẩm · Giỏ hàng · Tài khoản). IndexedStack giữ nguyên trạng thái từng tab.
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
 
@@ -34,31 +34,29 @@ class _MainShellState extends State<MainShell> {
             children: const [
               ProductListPage(),
               CartPage(),
-              SettingsPage(),
+              AccountPage(),
             ],
           ),
-          bottomNavigationBar: BottomNavigationBar(
-            currentIndex: index,
-            onTap: (i) => AppNav.tabIndex.value = i,
-            type: BottomNavigationBarType.fixed,
+          bottomNavigationBar: NavigationBar(
+            selectedIndex: index,
+            onDestinationSelected: (i) => AppNav.tabIndex.value = i,
             backgroundColor: AppColors.surfaceOf(context),
-            selectedItemColor: AppColors.primary,
-            unselectedItemColor: AppColors.textSecondaryOf(context),
-            items: const [
-              BottomNavigationBarItem(
+            surfaceTintColor: Colors.transparent,
+            destinations: const [
+              NavigationDestination(
                 icon: Icon(Icons.storefront_outlined),
-                activeIcon: Icon(Icons.storefront),
+                selectedIcon: Icon(Icons.storefront),
                 label: 'Sản phẩm',
               ),
-              BottomNavigationBarItem(
+              NavigationDestination(
                 icon: CartBadgeIcon(),
-                activeIcon: CartBadgeIcon(icon: Icons.shopping_cart),
+                selectedIcon: CartBadgeIcon(icon: Icons.shopping_cart),
                 label: 'Giỏ hàng',
               ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.settings_outlined),
-                activeIcon: Icon(Icons.settings),
-                label: 'Cài đặt',
+              NavigationDestination(
+                icon: Icon(Icons.person_outline),
+                selectedIcon: Icon(Icons.person),
+                label: 'Tài khoản',
               ),
             ],
           ),

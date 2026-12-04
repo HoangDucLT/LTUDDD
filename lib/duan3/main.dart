@@ -1,8 +1,8 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'constants/app_constants.dart';
-import 'login_page.dart';
 import 'services/app_settings.dart';
+import 'onboarding_page.dart';
 
 void main() {
   runApp(const AuthApp());
@@ -129,7 +129,7 @@ class AuthApp extends StatelessWidget {
           themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
           theme: _buildLightTheme(),
           darkTheme: _buildDarkTheme(),
-          home: const LoginPage(),
+          home: const OnboardingPage(),
         );
       },
     );
